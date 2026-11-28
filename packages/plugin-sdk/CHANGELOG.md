@@ -1,5 +1,11 @@
 # @caleana-ai/plugin-sdk
 
+## 0.4.2
+
+### Patch Changes
+
+- The README installs the package from the public npm registry. The package contents are otherwise unchanged.
+
 ## 0.4.1
 
 ### Patch Changes

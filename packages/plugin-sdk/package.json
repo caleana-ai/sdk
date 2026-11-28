@@ -1,6 +1,6 @@
 {
   "name": "@caleana-ai/plugin-sdk",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "SDK for building interactive tools and output plugins for Caleana",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",

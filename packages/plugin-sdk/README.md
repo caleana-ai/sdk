@@ -13,14 +13,7 @@ The Caleana Plugin SDK enables developers to create React-based plugins that ren
 
 ## Installation
 
-This package is private and published to the Caleana organization on GitHub Packages.
-Add `@caleana-ai:registry=https://npm.pkg.github.com` to your project's `.npmrc`
-and authenticate with a GitHub personal access token (classic) with `read:packages`
-and access to this package before installing:
-
-```sh
-npm login --scope=@caleana-ai --auth-type=legacy --registry=https://npm.pkg.github.com
-```
+The package is on the public npm registry; no account or token is needed.
 
 ```bash
 npm install @caleana-ai/plugin-sdk react react-dom

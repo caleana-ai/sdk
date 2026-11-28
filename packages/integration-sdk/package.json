@@ -1,6 +1,6 @@
 {
   "name": "@caleana-ai/integration-sdk",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Integration SDK for Caleana",
   "type": "module",
   "main": "./dist/index.js",
