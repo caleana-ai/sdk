@@ -1,5 +1,13 @@
 # @caleana-ai/integration-sdk
 
+## 0.4.1
+
+### Patch Changes
+
+- Republished through the release workflow with npm provenance. The package contents are unchanged.
+- Updated dependencies
+  - @caleana-ai/integration-protocol@2.0.1
+
 ## 0.4.0
 
 ### Minor Changes

@@ -1,6 +1,6 @@
 {
   "name": "@caleana-ai/integration-protocol",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": false,
   "description": "Public integration wire schemas and codecs for Caleana",
   "author": "Caleana Engineering",

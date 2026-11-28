@@ -1,5 +1,11 @@
 # @caleana-ai/integration-protocol
 
+## 2.0.1
+
+### Patch Changes
+
+- Republished through the release workflow with npm provenance. The package contents are unchanged.
+
 ## 2.0.0
 
 ### Major Changes
