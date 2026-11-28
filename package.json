@@ -14,7 +14,8 @@
     "test": "npm test --workspaces && npm run check:workflow -w @caleana-ai/integration-protocol",
     "test:packages": "node scripts/check-packages.mjs",
     "test:browser": "node scripts/check-browser.mjs",
-    "verify": "npm run build && npm run typecheck && npm test && npm run test:packages && npm run test:browser"
+    "verify": "npm run build && npm run typecheck && npm test && npm run test:packages && npm run test:browser",
+    "check:registry": "node scripts/check-registry.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

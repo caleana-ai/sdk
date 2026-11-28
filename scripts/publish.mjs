@@ -3,6 +3,11 @@ import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
 import { readFileSync } from "node:fs"
 
+// Publishing from a developer machine records its local paths and the signed-in person in
+// metadata that npm never lets anyone edit. Only the release workflow may publish.
+assert.equal(process.env.GITHUB_ACTIONS, "true", "Publish only through the caleana-ai/sdk release workflow, never from a developer machine")
+assert.equal(process.env.GITHUB_REPOSITORY, "caleana-ai/sdk", "Publish only from the caleana-ai/sdk repository")
+
 // Dependency order: the SDKs pin the protocol version published before them.
 for (const directory of ["packages/integration-protocol", "packages/integration-sdk", "packages/plugin-sdk"]) {
   const pkg = JSON.parse(readFileSync(`${directory}/package.json`, "utf8"))

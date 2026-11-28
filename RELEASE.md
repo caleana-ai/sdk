@@ -22,14 +22,16 @@ personal account: GitHub and npm record the acting account permanently.
 
 ## Publishing
 
-npm trusted publishing is configured for each package with repository
-`caleana-ai/sdk` and workflow `publish.yml`. Push a `release-*` tag, or run the
-workflow manually, as `caleana-engineering`. The workflow requires that actor and a
-public repository, runs `verify`, then publishes each package version that is not
-yet on npm with provenance. A version already published with identical contents
-is skipped; a version already published with different contents fails, so bump it
-upstream. No npm token is stored in this repository.
+Only the `publish.yml` workflow publishes: `scripts/publish.mjs` refuses to run
+anywhere else. npm trusted publishing is configured for each package with
+repository `caleana-ai/sdk` and workflow `publish.yml`. Push a `release-*` tag,
+or run the workflow manually, as `caleana-engineering`. The workflow requires that
+actor and a public repository, runs `verify`, publishes each package version not
+yet on npm with provenance from its package directory, then runs
+`scripts/check-registry.mjs --wait`. That check fails on a personal publisher,
+author, maintainer or email, or on a local path in the published metadata. A
+version already published with identical contents is skipped; different contents
+fail, so bump the version upstream. No npm token is stored in this repository.
 
-A package's first version must exist on npm before trusted publishing can be
-configured for it. Publish that first version manually as `caleana-engineering`
-after `npm whoami` confirms the account.
+Never publish from a developer machine or by archive path: npm records the local
+path, and published metadata can never be edited.
