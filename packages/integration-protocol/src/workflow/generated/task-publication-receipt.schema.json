@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "UtcTimestamp": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "type": "string"
+    }
+  },
+  "description": "Durable acknowledgement contains immutable server facts, never execution authority.",
+  "properties": {
+    "createdAt": {
+      "$ref": "#/definitions/UtcTimestamp"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "proposalId": {
+      "$ref": "#/definitions/Id"
+    },
+    "requestDigest": {
+      "$ref": "#/definitions/Digest"
+    },
+    "requestId": {
+      "$ref": "#/definitions/Id"
+    },
+    "workflowId": {
+      "$ref": "#/definitions/Id"
+    },
+    "workflowVersionId": {
+      "$ref": "#/definitions/Id"
+    },
+    "workspaceId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "createdAt",
+    "id",
+    "proposalId",
+    "requestDigest",
+    "requestId",
+    "workflowId",
+    "workflowVersionId",
+    "workspaceId"
+  ],
+  "title": "TaskPublicationReceipt",
+  "type": "object"
+}

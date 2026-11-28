@@ -1,0 +1,515 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "ActionFamily": {
+      "enum": [
+        "click",
+        "text",
+        "key",
+        "scroll",
+        "drag",
+        "focus",
+        "wait",
+        "copy",
+        "paste"
+      ],
+      "type": "string"
+    },
+    "ActionFamilyList1To9": {
+      "items": {
+        "$ref": "#/definitions/ActionFamily"
+      },
+      "maxItems": 9,
+      "minItems": 1,
+      "type": "array"
+    },
+    "ApplicationIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "$ref": "#/definitions/Text1To64"
+        },
+        "value": {
+          "$ref": "#/definitions/Text1To240"
+        }
+      },
+      "required": [
+        "namespace",
+        "value"
+      ],
+      "type": "object"
+    },
+    "ExistingWorkflowDestination": {
+      "additionalProperties": false,
+      "properties": {
+        "expectedVersionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "expectedVersionId",
+        "id"
+      ],
+      "type": "object"
+    },
+    "FiniteNumber": {
+      "type": "number"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "IdList1To16": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "IdList1To32": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array"
+    },
+    "InputKey": {
+      "pattern": "^[a-z][a-z0-9_]{0,31}$",
+      "type": "string"
+    },
+    "InputKeyList0To16": {
+      "items": {
+        "$ref": "#/definitions/InputKey"
+      },
+      "maxItems": 16,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Integer1To4096": {
+      "maximum": 4096,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "StoppingPoint": {
+      "enum": [
+        "continue",
+        "confirm",
+        "finish"
+      ],
+      "type": "string"
+    },
+    "TaskAnalysisSplitReason": {
+      "enum": [
+        "evidence-budget",
+        "task-size"
+      ],
+      "type": "string"
+    },
+    "TaskInput": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/InputKey"
+            },
+            "label": {
+              "$ref": "#/definitions/Text1To128"
+            },
+            "maxLength": {
+              "$ref": "#/definitions/Integer1To4096"
+            },
+            "multiline": {
+              "type": "boolean"
+            },
+            "type": {
+              "enum": [
+                "text"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "maxLength",
+            "multiline",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/InputKey"
+            },
+            "label": {
+              "$ref": "#/definitions/Text1To128"
+            },
+            "max": {
+              "$ref": "#/definitions/FiniteNumber"
+            },
+            "min": {
+              "$ref": "#/definitions/FiniteNumber"
+            },
+            "type": {
+              "enum": [
+                "number"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "max",
+            "min",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/InputKey"
+            },
+            "label": {
+              "$ref": "#/definitions/Text1To128"
+            },
+            "type": {
+              "enum": [
+                "boolean"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/InputKey"
+            },
+            "label": {
+              "$ref": "#/definitions/Text1To128"
+            },
+            "options": {
+              "$ref": "#/definitions/Text1To256List1To64"
+            },
+            "type": {
+              "enum": [
+                "choice"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "key",
+            "label",
+            "options",
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TaskInputList0To16": {
+      "items": {
+        "$ref": "#/definitions/TaskInput"
+      },
+      "maxItems": 16,
+      "minItems": 0,
+      "type": "array"
+    },
+    "TaskQuestion": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "issueId": {
+              "$ref": "#/definitions/Id"
+            },
+            "kind": {
+              "enum": [
+                "analysis-issue"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "issueId",
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "source-incomplete"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "split"
+              ],
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/definitions/TaskAnalysisSplitReason"
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TaskResolution": {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "$ref": "#/definitions/TaskResolutionKind"
+        },
+        "question": {
+          "$ref": "#/definitions/TaskQuestion"
+        },
+        "stepIds": {
+          "$ref": "#/definitions/IdList1To32"
+        }
+      },
+      "required": [
+        "kind",
+        "question",
+        "stepIds"
+      ],
+      "type": "object"
+    },
+    "TaskResolutionKind": {
+      "enum": [
+        "specify",
+        "narrow"
+      ],
+      "type": "string"
+    },
+    "TaskResolutionList0To34": {
+      "items": {
+        "$ref": "#/definitions/TaskResolution"
+      },
+      "maxItems": 34,
+      "minItems": 0,
+      "type": "array"
+    },
+    "TaskRevisionContent": {
+      "additionalProperties": false,
+      "properties": {
+        "description": {
+          "$ref": "#/definitions/Text0To1024"
+        },
+        "inputs": {
+          "$ref": "#/definitions/TaskInputList0To16"
+        },
+        "name": {
+          "$ref": "#/definitions/Text1To128"
+        },
+        "objective": {
+          "$ref": "#/definitions/Text1To4096"
+        },
+        "steps": {
+          "$ref": "#/definitions/TaskStepList1To32"
+        },
+        "targets": {
+          "$ref": "#/definitions/TaskTargetList1To16"
+        }
+      },
+      "required": [
+        "description",
+        "inputs",
+        "name",
+        "objective",
+        "steps",
+        "targets"
+      ],
+      "type": "object"
+    },
+    "TaskStep": {
+      "additionalProperties": false,
+      "properties": {
+        "allowedActions": {
+          "$ref": "#/definitions/ActionFamilyList1To9"
+        },
+        "expectedResult": {
+          "$ref": "#/definitions/Text1To2048"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "inputKeys": {
+          "$ref": "#/definitions/InputKeyList0To16"
+        },
+        "instruction": {
+          "$ref": "#/definitions/Text1To4096"
+        },
+        "label": {
+          "$ref": "#/definitions/Text1To128"
+        },
+        "stoppingPoint": {
+          "$ref": "#/definitions/StoppingPoint"
+        },
+        "targetRoleIds": {
+          "$ref": "#/definitions/IdList1To16"
+        }
+      },
+      "required": [
+        "allowedActions",
+        "expectedResult",
+        "id",
+        "inputKeys",
+        "instruction",
+        "label",
+        "stoppingPoint",
+        "targetRoleIds"
+      ],
+      "type": "object"
+    },
+    "TaskStepList1To32": {
+      "items": {
+        "$ref": "#/definitions/TaskStep"
+      },
+      "maxItems": 32,
+      "minItems": 1,
+      "type": "array"
+    },
+    "TaskTarget": {
+      "additionalProperties": false,
+      "properties": {
+        "application": {
+          "$ref": "#/definitions/ApplicationIdentity"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "label": {
+          "$ref": "#/definitions/Text1To128"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "TaskTargetList1To16": {
+      "items": {
+        "$ref": "#/definitions/TaskTarget"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Text0To1024": {
+      "maxLength": 1024,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Text1To128": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To2048": {
+      "maxLength": 2048,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To240": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To256": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To256List1To64": {
+      "items": {
+        "$ref": "#/definitions/Text1To256"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Text1To4096": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To64": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "properties": {
+    "content": {
+      "$ref": "#/definitions/TaskRevisionContent"
+    },
+    "proposalId": {
+      "$ref": "#/definitions/Id"
+    },
+    "requestId": {
+      "$ref": "#/definitions/Id"
+    },
+    "resolutions": {
+      "$ref": "#/definitions/TaskResolutionList0To34"
+    },
+    "reviewed": {
+      "type": "boolean"
+    },
+    "workflow": {
+      "$ref": "#/definitions/ExistingWorkflowDestination"
+    },
+    "workspaceId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "content",
+    "proposalId",
+    "requestId",
+    "resolutions",
+    "reviewed",
+    "workspaceId"
+  ],
+  "title": "TaskRevisionIntent",
+  "type": "object"
+}

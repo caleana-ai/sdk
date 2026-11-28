@@ -1,0 +1,86 @@
+[
+  {
+    "name": "ordered batch",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Open the date field and enter the date\",\"operations\":[{\"kind\":\"click\",\"target\":{\"kind\":\"point\",\"point\":{\"x\":0.5,\"y\":0.25}},\"button\":\"left\",\"count\":1},{\"kind\":\"text\",\"value\":\"14/11/2026\"},{\"kind\":\"key\",\"key\":\"enter\",\"modifiers\":[]}]}",
+    "valid": true
+  },
+  {
+    "name": "empty batch",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Nothing\",\"operations\":[]}",
+    "valid": false
+  },
+  {
+    "name": "batch longer than six",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Wait\",\"operations\":[{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10},{\"kind\":\"wait\",\"durationMs\":10}]}",
+    "valid": false
+  },
+  {
+    "name": "clipboard paste unavailable",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Paste\",\"operations\":[{\"kind\":\"paste\",\"clipboardRef\":\"8f0d4bb4-8d4c-4c34-9f1a-0d8c1d0b8a11\"}]}",
+    "valid": false
+  },
+  {
+    "name": "clipboard chord unavailable",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Copy\",\"operations\":[{\"kind\":\"key\",\"key\":\"c\",\"modifiers\":[\"control\"]}]}",
+    "valid": false
+  },
+  {
+    "name": "spelled text unavailable",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Type a\",\"operations\":[{\"kind\":\"key\",\"key\":\"a\",\"modifiers\":[]}]}",
+    "valid": false
+  },
+  {
+    "name": "select-all chord",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Select the field text\",\"operations\":[{\"kind\":\"key\",\"key\":\"a\",\"modifiers\":[\"control\"]}]}",
+    "valid": true
+  },
+  {
+    "name": "element target unavailable",
+    "kind": "decision",
+    "wire": "{\"kind\":\"act\",\"narration\":\"Click\",\"operations\":[{\"kind\":\"click\",\"target\":{\"kind\":\"element\",\"handle\":\"8f0d4bb4-8d4c-4c34-9f1a-0d8c1d0b8a11\"},\"button\":\"left\",\"count\":1}]}",
+    "valid": false
+  },
+  {
+    "name": "finished answer",
+    "kind": "decision",
+    "wire": "{\"kind\":\"finished\",\"answer\":\"Three entries are shown.\"}",
+    "valid": true
+  },
+  {
+    "name": "answer carries no operations",
+    "kind": "decision",
+    "wire": "{\"kind\":\"finished\",\"answer\":\"Done\",\"operations\":[]}",
+    "valid": false
+  },
+  {
+    "name": "hand off",
+    "kind": "decision",
+    "wire": "{\"kind\":\"handoff\",\"explanation\":\"Sign in yourself, then run the task again.\"}",
+    "valid": true
+  },
+  {
+    "name": "observe again",
+    "kind": "decision",
+    "wire": "{\"kind\":\"observe-again\",\"narration\":\"The page is loading\"}",
+    "valid": true
+  },
+  {
+    "name": "partially completed turn",
+    "kind": "turn",
+    "wire": "{\"narration\":\"Open and fill\",\"operations\":[{\"kind\":\"click\",\"target\":{\"kind\":\"point\",\"point\":{\"x\":0.1,\"y\":0.1}},\"button\":\"left\",\"count\":1},{\"kind\":\"text\",\"value\":\"x\"}],\"completed\":1}",
+    "valid": true
+  },
+  {
+    "name": "turn cannot complete more than proposed",
+    "kind": "turn",
+    "wire": "{\"narration\":\"Wait\",\"operations\":[{\"kind\":\"wait\",\"durationMs\":10}],\"completed\":2}",
+    "valid": false
+  }
+]

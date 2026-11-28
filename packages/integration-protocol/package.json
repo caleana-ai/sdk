@@ -1,27 +1,37 @@
 {
   "name": "@caleana-ai/integration-protocol",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": false,
+  "description": "Public integration wire schemas and codecs for Caleana",
+  "author": "Caleana Engineering",
+  "license": "MIT",
   "type": "module",
   "sideEffects": false,
   "files": [
     "dist",
     "!dist/**/*.test.*",
-    "LICENSE"
+    "fixtures",
+    "rust/Cargo.toml",
+    "rust/Cargo.lock",
+    "rust/src"
   ],
   "scripts": {
     "build": "tsc -b",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test 'src/**/*.test.ts'"
+    "test": "node --import tsx --test \"src/**/*.test.ts\"",
+    "check:workflow": "node scripts/generate-workflow-schemas.mjs --check"
   },
   "dependencies": {
     "zod": "3.25.76",
-    "ajv": "^8.20.0"
+    "ajv": "8.20.0",
+    "canonicalize": "5.1.0",
+    "jsonc-parser": "3.3.1"
   },
   "devDependencies": {
     "typescript": "5.9.3",
     "tsx": "^4.19.4",
-    "@types/node": "22.15.18"
+    "@types/node": "22.15.18",
+    "json-schema-to-typescript": "15.0.4"
   },
   "exports": {
     ".": {
@@ -79,24 +89,79 @@
     "./binding": {
       "types": "./dist/binding.d.ts",
       "default": "./dist/binding.js"
+    },
+    "./connection": {
+      "types": "./dist/connection.d.ts",
+      "default": "./dist/connection.js"
+    },
+    "./email-delivery": {
+      "types": "./dist/email-delivery.d.ts",
+      "default": "./dist/email-delivery.js"
+    },
+    "./catalogue": {
+      "types": "./dist/catalogue.d.ts",
+      "default": "./dist/catalogue.js"
+    },
+    "./pdf-protection": {
+      "types": "./dist/pdf-protection.d.ts",
+      "default": "./dist/pdf-protection.js"
+    },
+    "./workflow-handoff": {
+      "types": "./dist/workflow-handoff.d.ts",
+      "default": "./dist/workflow-handoff.js"
+    },
+    "./fixtures/workflow-handoff.json": {
+      "default": "./fixtures/workflow-handoff.json"
+    },
+    "./workflow": {
+      "types": "./dist/workflow/index.d.ts",
+      "default": "./dist/workflow/index.js"
+    },
+    "./workflow/desktop": {
+      "types": "./dist/workflow/desktop-contract.d.ts",
+      "default": "./dist/workflow/desktop-contract.js"
+    },
+    "./workflow/evidence": {
+      "types": "./dist/workflow/evidence.d.ts",
+      "default": "./dist/workflow/evidence.js"
+    },
+    "./workflow/task": {
+      "types": "./dist/workflow/task.d.ts",
+      "default": "./dist/workflow/task.js"
+    },
+    "./workflow/task-analysis": {
+      "types": "./dist/workflow/task-analysis.d.ts",
+      "default": "./dist/workflow/task-analysis.js"
+    },
+    "./workflow/task-revision": {
+      "types": "./dist/workflow/task-revision.d.ts",
+      "default": "./dist/workflow/task-revision.js"
+    },
+    "./workflow/evidence-upload": {
+      "types": "./dist/workflow/evidence-upload.d.ts",
+      "default": "./dist/workflow/evidence-upload.js"
+    },
+    "./workflow/schemas/*.schema.json": {
+      "default": "./dist/workflow/generated/*.schema.json"
+    },
+    "./workflow/fixtures/*.json": {
+      "default": "./fixtures/workflow/*.json"
+    },
+    "./workflow/rust/Cargo.toml": {
+      "default": "./rust/Cargo.toml"
     }
   },
   "publishConfig": {
     "access": "public",
     "registry": "https://registry.npmjs.org"
   },
-  "description": "Public integration wire schemas and codecs for Caleana",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/caleana-ai/web-sdk.git",
+    "url": "git+https://github.com/caleana-ai/sdk.git",
     "directory": "packages/integration-protocol"
   },
   "bugs": {
-    "url": "https://github.com/caleana-ai/web-sdk/issues"
+    "url": "https://github.com/caleana-ai/sdk/issues"
   },
-  "homepage": "https://github.com/caleana-ai/web-sdk#readme",
-  "license": "MIT",
-  "engines": {
-    "node": ">=22"
-  }
+  "homepage": "https://github.com/caleana-ai/sdk/tree/main/packages/integration-protocol#readme"
 }

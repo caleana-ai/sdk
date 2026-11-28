@@ -1,28 +1,35 @@
-# Release maintenance
+# Releasing
 
-The Web SDK source and shared public protocol are synchronized from Caleana's canonical SDK contracts. Distribution changes must preserve the host's wire and manifest behavior. `npm run verify` builds both packages, tests the public contracts, installs their archives into an isolated consumer with empty npm configuration, builds the starter and exercises its cross-origin protocol in Chromium.
-
-The protocol test suite covers public validators. Tests of private application-side parameter normalization remain with the application rather than importing private application source into this public repository.
-
-## Package order
+Packages publish in dependency order:
 
 1. `@caleana-ai/integration-protocol`
-2. `@caleana-ai/web-sdk`
+2. `@caleana-ai/integration-sdk`
+3. `@caleana-ai/plugin-sdk`
 
-Update the SDK's protocol dependency if the protocol changes. Keep the starter's SDK pin current. Run `npm ci --ignore-scripts` and `npm run verify`, then review both archives under `artifacts/`. Source, tests, local configuration and credentials do not ship in those archives.
+Versions and changelogs are prepared upstream and arrive in the commit being
+released. `npm ci` and `npm run verify` must pass on that commit. Review the
+archives under `artifacts/`: they contain compiled JavaScript, declarations,
+README and LICENSE files, the protocol's conformance fixtures and Rust crate
+source, and the SDK's native Rust client. They never contain TypeScript source,
+tests, source maps or private dependencies.
 
-## Identity and registry
+## Identity
 
-Use the `caleana-engineering` GitHub account, with commit identity `Caleana Engineering <engineering@caleana.ai>`. Verify the active npm publisher is the authorized engineering account before an initial command-line publication. The registry is `https://registry.npmjs.org` with public access.
+Every commit, tag, release and publication in this repository uses the
+`caleana-engineering` GitHub and npm accounts, with commit identity
+`Caleana Engineering <engineering@caleana.ai>`. Never push, tag or publish from a
+personal account: GitHub and npm record the acting account permanently.
 
-For future releases, configure npm trusted publishing for both packages to the repository `caleana-ai/web-sdk`, workflow `publish.yml`. That workflow requires the engineering GitHub actor, a public repository and a version tag matching the SDK package version. It verifies existing package contents before treating a version as already published. Publishing uses npm provenance and GitHub OIDC without a stored npm token.
+## Publishing
 
-The first publication may require engineering-account authentication through npm. Do not put credentials in this repository, workflow files, example archives or release notes.
+npm trusted publishing is configured for each package with repository
+`caleana-ai/sdk` and workflow `publish.yml`. Push a `release-*` tag, or run the
+workflow manually, as `caleana-engineering`. The workflow requires that actor and a
+public repository, runs `verify`, then publishes each package version that is not
+yet on npm with provenance. A version already published with identical contents
+is skipped; a version already published with different contents fails, so bump it
+upstream. No npm token is stored in this repository.
 
-## Runtime compatibility evidence
-
-The standalone browser test covers initialization, schema-labelled input, edited output, appearance changes, correlated Blob export, unsupported export, invalid input and recovery. Release acceptance also exercises the starter against Caleana's actual iframe output runtime, including its schema validation, accepted-edit acknowledgements, edit focus and export correlation. That integration proof belongs to the application environment; the public repository does not import private host implementation files in CI.
-
-## Dependency audit
-
-This release retains Caleana's current Zod 3 contract to preserve exact SDK/host parity. npm audit reports GHSA-mrhx-c7xc-m3w5 against Zod 3.25.76; the suggested fixed version is a Zod 4 major upgrade. That shared-validator upgrade requires a coordinated host and SDK change and has not been performed as part of republication.
+A package's first version must exist on npm before trusted publishing can be
+configured for it. Publish that first version manually as `caleana-engineering`
+after `npm whoami` confirms the account.

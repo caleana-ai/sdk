@@ -1,0 +1,38 @@
+{
+  "name": "Starter Plugin",
+  "version": "1.0.0",
+  "author": "Caleana",
+  "description": "Reference plugin that renders key/value pairs and supports HTML + TXT exports",
+  "generationMode": "supports-update",
+  "inputSchema": {
+    "schemaId": "base-key-value-json-v1",
+    "schemaVersion": "1.0.0",
+    "jsonSchema": {
+      "type": "object"
+    }
+  },
+  "nativeOutputs": [
+    {
+      "format": "html",
+      "mimeType": "text/html",
+      "description": "Styled HTML table with all key/value pairs"
+    },
+    {
+      "format": "txt",
+      "mimeType": "text/plain",
+      "description": "Plain text list of key/value pairs"
+    }
+  ],
+  "exports": [
+    {
+      "format": "html",
+      "label": "Download HTML",
+      "source": "html"
+    },
+    {
+      "format": "txt",
+      "label": "Download Text",
+      "source": "txt"
+    }
+  ]
+}

@@ -30,6 +30,9 @@ export const subjectImportConfigSchema = z
       .max(limits.importPollMinutes.maximum),
   })
   .strict();
+export const resourceKindSchema = z.enum(["session", "subject"]);
+export type ResourceKind = z.infer<typeof resourceKindSchema>;
+export const ResourceKind = resourceKindSchema.enum;
 export const integrationHostConfigSchema = z
   .object({
     adapterConfig: adapterConfigValueSchema.optional(),
@@ -37,14 +40,13 @@ export const integrationHostConfigSchema = z
     writeback: z
       .object({
         ownerKinds: z
-          .array(z.enum(["session", "subject"]))
+          .array(resourceKindSchema)
           .min(1)
           .max(2)
           .refine(
             (value) => new Set(value).size === value.length,
             "Duplicate owner kind",
-          )
-          .optional(),
+          ),
       })
       .strict()
       .optional(),

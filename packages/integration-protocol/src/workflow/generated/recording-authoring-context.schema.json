@@ -1,0 +1,40 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer1To2147483647": {
+      "maximum": 2147483647,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Text0To2000": {
+      "maxLength": 2000,
+      "minLength": 0,
+      "type": "string"
+    }
+  },
+  "description": "Local authoring text, never source evidence, consent or execution authority.",
+  "properties": {
+    "brief": {
+      "$ref": "#/definitions/Text0To2000"
+    },
+    "captureId": {
+      "$ref": "#/definitions/Id"
+    },
+    "revision": {
+      "$ref": "#/definitions/Integer1To2147483647"
+    }
+  },
+  "required": [
+    "brief",
+    "captureId",
+    "revision"
+  ],
+  "title": "RecordingAuthoringContext",
+  "type": "object"
+}

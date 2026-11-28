@@ -73,6 +73,13 @@ export const integrationCapabilitiesSchema = z
       })
       .strict()
       .optional(),
+    accountConnections: z
+      .object({
+        providers: z.array(integrationKeySchema).min(1).max(limits.registrations)
+          .refine(unique, "Duplicate account provider"),
+      })
+      .strict()
+      .optional(),
   })
   .strict()
   .refine(

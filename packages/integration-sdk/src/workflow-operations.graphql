@@ -1,0 +1,207 @@
+fragment SavedWorkflow on Workflow {
+  id
+  workspaceId
+  name
+  description
+  currentVersionId
+  version: workflowVersionByCurrentVersionIdAndId {
+    id
+    revision
+    definition
+  }
+}
+fragment WorkflowReceipt on WorkflowRun {
+  id
+  workspaceId
+  workflowVersionId
+  effectiveStatus
+  verifiedSteps
+  createdAt
+  expiresAt
+  version: workflowVersionWorkspace {
+    revision
+    workflow: workflowWorkspace {
+      name
+    }
+  }
+}
+query WorkflowWorkspaces {
+  currentUser {
+    id
+    defaultWorkspace {
+      id
+    }
+  }
+  workspaces(first: 100, orderBy: ID_ASC) {
+    nodes {
+      id
+      name
+    }
+  }
+}
+query WorkflowLibrary($workspaceId: UUID!) {
+  workflows(
+    condition: { workspaceId: $workspaceId }
+    first: 100
+    orderBy: [CREATED_AT_DESC, ID_DESC]
+  ) {
+    nodes {
+      ...SavedWorkflow
+    }
+  }
+  workflowRuns(
+    condition: { workspaceId: $workspaceId }
+    first: 50
+    orderBy: [CREATED_AT_DESC, ID_DESC]
+  ) {
+    nodes {
+      ...WorkflowReceipt
+    }
+  }
+}
+query WorkflowVersion($id: UUID!) {
+  workflowVersion(id: $id) {
+    id
+    workspaceId
+    revision
+    definition
+  }
+}
+mutation PrepareWorkflowRun($input: PrepareWorkflowRunInput!) {
+  prepareWorkflowRun(input: $input) {
+    result {
+      id
+      expiresAt
+    }
+  }
+}
+mutation ClaimWorkflowRun($input: ClaimWorkflowRunInput!) {
+  claimWorkflowRun(input: $input) {
+    result {
+      id
+      expiresAt
+    }
+  }
+}
+mutation CancelWorkflowRun($input: CancelWorkflowRunInput!) {
+  cancelWorkflowRun(input: $input) {
+    result {
+      id
+      status
+    }
+  }
+}
+query WorkflowRunRecovery($id: UUID!) {
+  workflowRun(id: $id) {
+    id
+    workspaceId
+    sessionId
+    environmentId
+    status
+  }
+}
+mutation FinishWorkflowRun($input: FinishWorkflowRunInput!) {
+  finishWorkflowRun(input: $input) {
+    result {
+      id
+      verifiedSteps
+      status
+    }
+  }
+}
+
+query WorkflowRunAuthority($id: UUID!, $environmentId: UUID!) {
+  authorizeWorkflowRun(pId: $id, pEnvironmentId: $environmentId)
+}
+mutation RegisterWorkflowEnvironment(
+  $input: RegisterWorkflowEnvironmentInput!
+) {
+  registerWorkflowEnvironment(input: $input) {
+    result {
+      id
+      workspaceId
+      ownerUserId
+      revokedAt
+    }
+  }
+}
+mutation RevokeWorkflowEnvironment($input: RevokeWorkflowEnvironmentInput!) {
+  revokeWorkflowEnvironment(input: $input) {
+    result {
+      id
+      revokedAt
+    }
+  }
+}
+query WorkflowAuthoringAllowed($workspaceId: UUID!) {
+  workflowAuthoringAllowed(pWorkspaceId: $workspaceId)
+}
+
+fragment WorkflowSessionSummary on WorkflowSession {
+  id
+  workspaceId
+  title
+  workflowId
+  updatedAt
+}
+query RecentWorkflowSessions($workspaceId: UUID!, $after: Cursor) {
+  workflowSessions(
+    condition: { workspaceId: $workspaceId }
+    first: 30
+    after: $after
+    orderBy: [UPDATED_AT_DESC, ID_DESC]
+  ) {
+    nodes {
+      ...WorkflowSessionSummary
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+query WorkflowSessionDetail($id: UUID!, $after: Cursor) {
+  workflowSession(id: $id) {
+    ...WorkflowSessionSummary
+    workflow: workflowWorkspace {
+      ...SavedWorkflow
+    }
+  }
+  workflowRuns(
+    condition: { sessionId: $id }
+    first: 30
+    after: $after
+    orderBy: [CREATED_AT_DESC, ID_DESC]
+  ) {
+    nodes {
+      ...WorkflowReceipt
+    }
+    pageInfo {
+      hasNextPage
+      endCursor
+    }
+  }
+}
+mutation CreateWorkflowSession($input: CreateWorkflowSessionInput!) {
+  createWorkflowSession(input: $input) {
+    result {
+      ...WorkflowSessionSummary
+    }
+  }
+}
+mutation BindWorkflowSession($input: BindWorkflowSessionInput!) {
+  bindWorkflowSession(input: $input) {
+    result {
+      ...WorkflowSessionSummary
+    }
+  }
+}
+
+query LatestWorkflowAttempt($versionId: UUID!) {
+  latestWorkflowAttempt(pVersionId: $versionId) {
+    id
+    status
+    effectiveStatus
+    verifiedSteps
+  }
+}

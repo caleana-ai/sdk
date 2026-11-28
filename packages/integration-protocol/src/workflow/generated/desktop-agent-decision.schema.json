@@ -1,0 +1,503 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "ActionTarget": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "point"
+              ],
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/definitions/Point"
+            }
+          },
+          "required": [
+            "kind",
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "handle": {
+              "$ref": "#/definitions/Id"
+            },
+            "kind": {
+              "enum": [
+                "element"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "handle",
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DesktopOperation": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "button": {
+              "$ref": "#/definitions/MouseButton"
+            },
+            "count": {
+              "$ref": "#/definitions/Integer1To3"
+            },
+            "kind": {
+              "enum": [
+                "click"
+              ],
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/ActionTarget"
+            }
+          },
+          "required": [
+            "button",
+            "count",
+            "kind",
+            "target"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "text"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/definitions/Text1To4096"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/Key"
+            },
+            "kind": {
+              "enum": [
+                "key"
+              ],
+              "type": "string"
+            },
+            "modifiers": {
+              "$ref": "#/definitions/ModifierList0To4"
+            }
+          },
+          "required": [
+            "key",
+            "kind",
+            "modifiers"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "scroll"
+              ],
+              "type": "string"
+            },
+            "target": {
+              "$ref": "#/definitions/ActionTarget"
+            },
+            "x": {
+              "$ref": "#/definitions/Integer-1200To1200"
+            },
+            "y": {
+              "$ref": "#/definitions/Integer-1200To1200"
+            }
+          },
+          "required": [
+            "kind",
+            "target",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "durationMs": {
+              "$ref": "#/definitions/Integer50To1000"
+            },
+            "end": {
+              "$ref": "#/definitions/Point"
+            },
+            "kind": {
+              "enum": [
+                "drag"
+              ],
+              "type": "string"
+            },
+            "start": {
+              "$ref": "#/definitions/Point"
+            }
+          },
+          "required": [
+            "durationMs",
+            "end",
+            "kind",
+            "start"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "focus"
+              ],
+              "type": "string"
+            },
+            "surfaceId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "surfaceId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "durationMs": {
+              "$ref": "#/definitions/Integer0To1000"
+            },
+            "kind": {
+              "enum": [
+                "wait"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "durationMs",
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "copy"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "clipboardRef": {
+              "$ref": "#/definitions/Id"
+            },
+            "kind": {
+              "enum": [
+                "paste"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "clipboardRef",
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DesktopOperationList1To6": {
+      "items": {
+        "$ref": "#/definitions/DesktopOperation"
+      },
+      "maxItems": 6,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer-1200To1200": {
+      "maximum": 1200,
+      "minimum": -1200,
+      "type": "integer"
+    },
+    "Integer0To1000": {
+      "maximum": 1000,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer1To3": {
+      "maximum": 3,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer50To1000": {
+      "maximum": 1000,
+      "minimum": 50,
+      "type": "integer"
+    },
+    "Key": {
+      "description": "Portable names are translated by the adapter, never native key codes.",
+      "enum": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "digit0",
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4",
+        "digit5",
+        "digit6",
+        "digit7",
+        "digit8",
+        "digit9",
+        "enter",
+        "tab",
+        "escape",
+        "space",
+        "backspace",
+        "delete",
+        "arrow-left",
+        "arrow-right",
+        "arrow-up",
+        "arrow-down",
+        "home",
+        "end",
+        "page-up",
+        "page-down",
+        "minus",
+        "equal",
+        "bracket-left",
+        "bracket-right",
+        "backslash",
+        "semicolon",
+        "quote",
+        "comma",
+        "period",
+        "slash",
+        "backquote",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "type": "string"
+    },
+    "Modifier": {
+      "enum": [
+        "command",
+        "control",
+        "alt",
+        "shift"
+      ],
+      "type": "string"
+    },
+    "ModifierList0To4": {
+      "items": {
+        "$ref": "#/definitions/Modifier"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array"
+    },
+    "MouseButton": {
+      "enum": [
+        "left",
+        "right",
+        "middle"
+      ],
+      "type": "string"
+    },
+    "Point": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "$ref": "#/definitions/Fraction"
+        },
+        "y": {
+          "$ref": "#/definitions/Fraction"
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "Text1To4000": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To4096": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To512": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    }
+  },
+  "description": "The next move of an instruction-delegated live run. It proposes an ordered batch of mechanics or ends the run; it never carries dispatch authority.",
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "act"
+          ],
+          "type": "string"
+        },
+        "narration": {
+          "$ref": "#/definitions/Text1To512"
+        },
+        "operations": {
+          "$ref": "#/definitions/DesktopOperationList1To6"
+        }
+      },
+      "required": [
+        "kind",
+        "narration",
+        "operations"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "observe-again"
+          ],
+          "type": "string"
+        },
+        "narration": {
+          "$ref": "#/definitions/Text1To512"
+        }
+      },
+      "required": [
+        "kind",
+        "narration"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "answer": {
+          "$ref": "#/definitions/Text1To4000"
+        },
+        "kind": {
+          "enum": [
+            "finished"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "answer",
+        "kind"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "explanation": {
+          "$ref": "#/definitions/Text1To512"
+        },
+        "kind": {
+          "enum": [
+            "handoff"
+          ],
+          "type": "string"
+        }
+      },
+      "required": [
+        "explanation",
+        "kind"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "DesktopAgentDecision"
+}

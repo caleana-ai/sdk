@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer250To10000": {
+      "maximum": 10000,
+      "minimum": 250,
+      "type": "integer"
+    }
+  },
+  "description": "Interpretation runs several bounded model calls, so it outlives one HTTP request. The service accepts it as background work; the caller polls the analysis until it returns the proposal or the rejection.",
+  "properties": {
+    "analysisId": {
+      "$ref": "#/definitions/Id"
+    },
+    "pollAfterMs": {
+      "$ref": "#/definitions/Integer250To10000"
+    }
+  },
+  "required": [
+    "analysisId",
+    "pollAfterMs"
+  ],
+  "title": "TaskAnalysisPending",
+  "type": "object"
+}

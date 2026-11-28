@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "key": "starter-session-source",
+  "version": "1",
+  "displayName": "Starter session source",
+  "capabilities": {
+    "sources": {
+      "events": [
+        "session-created"
+      ]
+    }
+  },
+  "adapterConfigSchema": {
+    "type": "object",
+    "properties": {},
+    "additionalProperties": false
+  }
+}

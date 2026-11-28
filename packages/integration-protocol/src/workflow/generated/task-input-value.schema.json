@@ -1,0 +1,25 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "anyOf": [
+    {
+      "$ref": "#/definitions/Text0To4096"
+    },
+    {
+      "$ref": "#/definitions/FiniteNumber"
+    },
+    {
+      "type": "boolean"
+    }
+  ],
+  "definitions": {
+    "FiniteNumber": {
+      "type": "number"
+    },
+    "Text0To4096": {
+      "maxLength": 4096,
+      "minLength": 0,
+      "type": "string"
+    }
+  },
+  "title": "TaskInputValue"
+}

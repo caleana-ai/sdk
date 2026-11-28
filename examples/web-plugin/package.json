@@ -1,0 +1,31 @@
+{
+  "name": "@caleana-ai/starter-plugin",
+  "version": "1.0.0",
+  "description": "Caleana starter plugin that renders transformer output and exports HTML/TXT",
+  "main": "dist/index.html",
+  "type": "module",
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite build --watch",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@caleana-ai/plugin-sdk": "0.4.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "~5.8.3",
+    "vite": "^5.4.11"
+  },
+  "keywords": [
+    "caleana",
+    "plugin",
+    "starter",
+    "table"
+  ]
+}

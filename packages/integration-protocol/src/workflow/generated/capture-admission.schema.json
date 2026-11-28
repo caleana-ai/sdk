@@ -1,0 +1,1197 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "ApplicationGrant": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "identity": {
+          "$ref": "#/definitions/ApplicationIdentity"
+        },
+        "name": {
+          "$ref": "#/definitions/Text1To256"
+        },
+        "windows": {
+          "$ref": "#/definitions/CaptureWindows"
+        }
+      },
+      "required": [
+        "id",
+        "identity",
+        "name",
+        "windows"
+      ],
+      "type": "object"
+    },
+    "ApplicationGrantList1To16": {
+      "items": {
+        "$ref": "#/definitions/ApplicationGrant"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "ApplicationIdentity": {
+      "additionalProperties": false,
+      "properties": {
+        "namespace": {
+          "$ref": "#/definitions/Text1To64"
+        },
+        "value": {
+          "$ref": "#/definitions/Text1To240"
+        }
+      },
+      "required": [
+        "namespace",
+        "value"
+      ],
+      "type": "object"
+    },
+    "CaptureAttribution": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "surface"
+              ],
+              "type": "string"
+            },
+            "scopeApplicationId": {
+              "$ref": "#/definitions/Id"
+            },
+            "surfaceId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "scopeApplicationId",
+            "surfaceId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "application"
+              ],
+              "type": "string"
+            },
+            "scopeApplicationId": {
+              "$ref": "#/definitions/Id"
+            }
+          },
+          "required": [
+            "kind",
+            "scopeApplicationId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "unattributed"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "CaptureCoordinateSpace": {
+      "additionalProperties": false,
+      "properties": {
+        "axes": {
+          "$ref": "#/definitions/SourceAxes"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "unit": {
+          "$ref": "#/definitions/CoordinateUnit"
+        }
+      },
+      "required": [
+        "axes",
+        "id",
+        "unit"
+      ],
+      "type": "object"
+    },
+    "CaptureCoordinateSpaceList0To32": {
+      "items": {
+        "$ref": "#/definitions/CaptureCoordinateSpace"
+      },
+      "maxItems": 32,
+      "minItems": 0,
+      "type": "array"
+    },
+    "CaptureFrame": {
+      "additionalProperties": false,
+      "properties": {
+        "byteLength": {
+          "$ref": "#/definitions/Integer1To1048576"
+        },
+        "completedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "contextId": {
+          "$ref": "#/definitions/Id"
+        },
+        "digest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "height": {
+          "$ref": "#/definitions/Integer1To1600"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "mimeType": {
+          "$ref": "#/definitions/FrameMime"
+        },
+        "privacy": {
+          "$ref": "#/definitions/ObservationPrivacy"
+        },
+        "redactions": {
+          "$ref": "#/definitions/RedactionRectList0To128"
+        },
+        "sourceCrop": {
+          "$ref": "#/definitions/SourceCrop"
+        },
+        "startedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "width": {
+          "$ref": "#/definitions/Integer1To1600"
+        }
+      },
+      "required": [
+        "byteLength",
+        "completedMs",
+        "contextId",
+        "digest",
+        "height",
+        "id",
+        "mimeType",
+        "privacy",
+        "redactions",
+        "sourceCrop",
+        "startedMs",
+        "width"
+      ],
+      "type": "object"
+    },
+    "CaptureFrameList0To512": {
+      "items": {
+        "$ref": "#/definitions/CaptureFrame"
+      },
+      "maxItems": 512,
+      "minItems": 0,
+      "type": "array"
+    },
+    "CaptureGap": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "$ref": "#/definitions/GapCode"
+        },
+        "fromSequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "toSequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        }
+      },
+      "required": [
+        "code",
+        "fromSequence",
+        "id",
+        "toSequence"
+      ],
+      "type": "object"
+    },
+    "CaptureGapList0To256": {
+      "items": {
+        "$ref": "#/definitions/CaptureGap"
+      },
+      "maxItems": 256,
+      "minItems": 0,
+      "type": "array"
+    },
+    "CaptureGrant": {
+      "additionalProperties": false,
+      "properties": {
+        "applications": {
+          "$ref": "#/definitions/ApplicationGrantList1To16"
+        },
+        "generation": {
+          "$ref": "#/definitions/Integer1To9007199254740991"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "applications",
+        "generation",
+        "id"
+      ],
+      "type": "object"
+    },
+    "CaptureInput": {
+      "additionalProperties": false,
+      "properties": {
+        "afterFrameId": {
+          "$ref": "#/definitions/Id"
+        },
+        "attribution": {
+          "$ref": "#/definitions/CaptureAttribution"
+        },
+        "beforeFrameId": {
+          "$ref": "#/definitions/Id"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "input": {
+          "$ref": "#/definitions/ObservedInput"
+        },
+        "occurredMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "privacy": {
+          "$ref": "#/definitions/ObservationPrivacy"
+        },
+        "receivedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "semantic": {
+          "$ref": "#/definitions/SemanticHint"
+        },
+        "sequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        }
+      },
+      "required": [
+        "attribution",
+        "id",
+        "input",
+        "occurredMs",
+        "privacy",
+        "receivedMs",
+        "sequence"
+      ],
+      "type": "object"
+    },
+    "CaptureInputList0To4096": {
+      "items": {
+        "$ref": "#/definitions/CaptureInput"
+      },
+      "maxItems": 4096,
+      "minItems": 0,
+      "type": "array"
+    },
+    "CaptureReview": {
+      "additionalProperties": false,
+      "properties": {
+        "eventRanges": {
+          "$ref": "#/definitions/SourceRangeList0To4096"
+        },
+        "frameIds": {
+          "$ref": "#/definitions/IdList0To512"
+        },
+        "metadataReviewed": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "eventRanges",
+        "frameIds",
+        "metadataReviewed"
+      ],
+      "type": "object"
+    },
+    "CaptureSurface": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "$ref": "#/definitions/Integer1To16000000"
+        },
+        "scaleMilli": {
+          "$ref": "#/definitions/Integer1To16000"
+        },
+        "width": {
+          "$ref": "#/definitions/Integer1To16000000"
+        }
+      },
+      "required": [
+        "height",
+        "scaleMilli",
+        "width"
+      ],
+      "type": "object"
+    },
+    "CaptureTermination": {
+      "enum": [
+        "stopped",
+        "interrupted",
+        "limit"
+      ],
+      "type": "string"
+    },
+    "CaptureWindows": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "selected"
+              ],
+              "type": "string"
+            },
+            "surfaceIds": {
+              "$ref": "#/definitions/IdList1To64"
+            }
+          },
+          "required": [
+            "kind",
+            "surfaceIds"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "application"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ContextEpoch": {
+      "additionalProperties": false,
+      "properties": {
+        "documentUrl": {
+          "$ref": "#/definitions/Text1To4096"
+        },
+        "endedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "reason": {
+          "$ref": "#/definitions/ContextReason"
+        },
+        "scopeApplicationId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        },
+        "startedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "surface": {
+          "$ref": "#/definitions/CaptureSurface"
+        },
+        "surfaceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "title": {
+          "$ref": "#/definitions/Text1To512"
+        }
+      },
+      "required": [
+        "id",
+        "reason",
+        "scopeApplicationId",
+        "sequence",
+        "startedMs",
+        "surface",
+        "surfaceId"
+      ],
+      "type": "object"
+    },
+    "ContextEpochList0To4096": {
+      "items": {
+        "$ref": "#/definitions/ContextEpoch"
+      },
+      "maxItems": 4096,
+      "minItems": 0,
+      "type": "array"
+    },
+    "ContextReason": {
+      "enum": [
+        "initial",
+        "window",
+        "document",
+        "focus",
+        "scope-expanded"
+      ],
+      "type": "string"
+    },
+    "CoordinateUnit": {
+      "enum": [
+        "pixel",
+        "logical-point"
+      ],
+      "type": "string"
+    },
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Fraction": {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+    },
+    "FrameMime": {
+      "enum": [
+        "image/jpeg"
+      ],
+      "type": "string"
+    },
+    "GapCode": {
+      "enum": [
+        "input-loss",
+        "visual-loss",
+        "secure-exclusion",
+        "scope-exclusion",
+        "interruption"
+      ],
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "IdList0To512": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 512,
+      "minItems": 0,
+      "type": "array"
+    },
+    "IdList1To64": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array"
+    },
+    "Integer0To301000": {
+      "maximum": 301000,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer0To4096": {
+      "maximum": 4096,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer0To512": {
+      "maximum": 512,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer0To9007199254740991": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer1To1048576": {
+      "maximum": 1048576,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To1600": {
+      "maximum": 1600,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To16000": {
+      "maximum": 16000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To16000000": {
+      "maximum": 16000000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To301000": {
+      "maximum": 301000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To4096": {
+      "maximum": 4096,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To9007199254740991": {
+      "maximum": 9007199254740991,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer5To5": {
+      "maximum": 5,
+      "minimum": 5,
+      "type": "integer"
+    },
+    "Key": {
+      "description": "Portable names are translated by the adapter, never native key codes.",
+      "enum": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e",
+        "f",
+        "g",
+        "h",
+        "i",
+        "j",
+        "k",
+        "l",
+        "m",
+        "n",
+        "o",
+        "p",
+        "q",
+        "r",
+        "s",
+        "t",
+        "u",
+        "v",
+        "w",
+        "x",
+        "y",
+        "z",
+        "digit0",
+        "digit1",
+        "digit2",
+        "digit3",
+        "digit4",
+        "digit5",
+        "digit6",
+        "digit7",
+        "digit8",
+        "digit9",
+        "enter",
+        "tab",
+        "escape",
+        "space",
+        "backspace",
+        "delete",
+        "arrow-left",
+        "arrow-right",
+        "arrow-up",
+        "arrow-down",
+        "home",
+        "end",
+        "page-up",
+        "page-down",
+        "minus",
+        "equal",
+        "bracket-left",
+        "bracket-right",
+        "backslash",
+        "semicolon",
+        "quote",
+        "comma",
+        "period",
+        "slash",
+        "backquote",
+        "f1",
+        "f2",
+        "f3",
+        "f4",
+        "f5",
+        "f6",
+        "f7",
+        "f8",
+        "f9",
+        "f10",
+        "f11",
+        "f12"
+      ],
+      "type": "string"
+    },
+    "Modifier": {
+      "enum": [
+        "command",
+        "control",
+        "alt",
+        "shift"
+      ],
+      "type": "string"
+    },
+    "ModifierList0To4": {
+      "items": {
+        "$ref": "#/definitions/Modifier"
+      },
+      "maxItems": 4,
+      "minItems": 0,
+      "type": "array"
+    },
+    "ObservationPrivacy": {
+      "enum": [
+        "inspected",
+        "needs-review",
+        "excluded"
+      ],
+      "type": "string"
+    },
+    "ObservedInput": {
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "button": {
+              "$ref": "#/definitions/SourceInteger"
+            },
+            "count": {
+              "$ref": "#/definitions/SourceInteger"
+            },
+            "kind": {
+              "enum": [
+                "pointer"
+              ],
+              "type": "string"
+            },
+            "phase": {
+              "$ref": "#/definitions/PointerPhase"
+            },
+            "point": {
+              "$ref": "#/definitions/SourcePoint"
+            }
+          },
+          "required": [
+            "button",
+            "count",
+            "kind",
+            "phase",
+            "point"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "text"
+              ],
+              "type": "string"
+            },
+            "value": {
+              "$ref": "#/definitions/Text1To4096"
+            }
+          },
+          "required": [
+            "kind",
+            "value"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "key": {
+              "$ref": "#/definitions/Key"
+            },
+            "kind": {
+              "enum": [
+                "key"
+              ],
+              "type": "string"
+            },
+            "modifiers": {
+              "$ref": "#/definitions/ModifierList0To4"
+            }
+          },
+          "required": [
+            "key",
+            "kind",
+            "modifiers"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "scroll"
+              ],
+              "type": "string"
+            },
+            "point": {
+              "$ref": "#/definitions/SourcePoint"
+            },
+            "unit": {
+              "$ref": "#/definitions/ScrollUnit"
+            },
+            "x": {
+              "$ref": "#/definitions/SourceMeasure"
+            },
+            "y": {
+              "$ref": "#/definitions/SourceMeasure"
+            }
+          },
+          "required": [
+            "kind",
+            "point",
+            "unit",
+            "x",
+            "y"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "focus"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "copy"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "paste"
+              ],
+              "type": "string"
+            }
+          },
+          "required": [
+            "kind"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "kind": {
+              "enum": [
+                "unknown"
+              ],
+              "type": "string"
+            },
+            "reason": {
+              "$ref": "#/definitions/UnknownReason"
+            }
+          },
+          "required": [
+            "kind",
+            "reason"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "PointerPhase": {
+      "enum": [
+        "down",
+        "up",
+        "drag"
+      ],
+      "type": "string"
+    },
+    "RecordingManifest": {
+      "additionalProperties": false,
+      "properties": {
+        "captureId": {
+          "$ref": "#/definitions/Id"
+        },
+        "contexts": {
+          "$ref": "#/definitions/ContextEpochList0To4096"
+        },
+        "coordinateSpaces": {
+          "$ref": "#/definitions/CaptureCoordinateSpaceList0To32"
+        },
+        "durationMs": {
+          "$ref": "#/definitions/Integer1To301000"
+        },
+        "events": {
+          "$ref": "#/definitions/CaptureInputList0To4096"
+        },
+        "finalSequence": {
+          "$ref": "#/definitions/Integer0To4096"
+        },
+        "frameCount": {
+          "$ref": "#/definitions/Integer0To512"
+        },
+        "frames": {
+          "$ref": "#/definitions/CaptureFrameList0To512"
+        },
+        "gaps": {
+          "$ref": "#/definitions/CaptureGapList0To256"
+        },
+        "manifestDigest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "schemaVersion": {
+          "$ref": "#/definitions/Integer5To5"
+        },
+        "scope": {
+          "$ref": "#/definitions/CaptureGrant"
+        },
+        "startedAt": {
+          "$ref": "#/definitions/UtcTimestamp"
+        },
+        "termination": {
+          "$ref": "#/definitions/CaptureTermination"
+        },
+        "workspaceId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "captureId",
+        "contexts",
+        "coordinateSpaces",
+        "durationMs",
+        "events",
+        "finalSequence",
+        "frameCount",
+        "frames",
+        "gaps",
+        "manifestDigest",
+        "schemaVersion",
+        "scope",
+        "startedAt",
+        "termination",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "RedactionRect": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "$ref": "#/definitions/Fraction"
+        },
+        "width": {
+          "$ref": "#/definitions/Fraction"
+        },
+        "x": {
+          "$ref": "#/definitions/Fraction"
+        },
+        "y": {
+          "$ref": "#/definitions/Fraction"
+        }
+      },
+      "required": [
+        "height",
+        "width",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "RedactionRectList0To128": {
+      "items": {
+        "$ref": "#/definitions/RedactionRect"
+      },
+      "maxItems": 128,
+      "minItems": 0,
+      "type": "array"
+    },
+    "ScrollUnit": {
+      "enum": [
+        "pixel",
+        "logical-point",
+        "line"
+      ],
+      "type": "string"
+    },
+    "SemanticHint": {
+      "additionalProperties": false,
+      "properties": {
+        "label": {
+          "$ref": "#/definitions/Text0To512"
+        },
+        "role": {
+          "$ref": "#/definitions/Text1To128"
+        },
+        "value": {
+          "$ref": "#/definitions/Text0To4096"
+        }
+      },
+      "required": [
+        "label",
+        "role"
+      ],
+      "type": "object"
+    },
+    "SourceAxes": {
+      "enum": [
+        "right-down"
+      ],
+      "type": "string"
+    },
+    "SourceCrop": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "$ref": "#/definitions/SourceMeasure"
+        },
+        "spaceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "width": {
+          "$ref": "#/definitions/SourceMeasure"
+        },
+        "x": {
+          "$ref": "#/definitions/SourceMeasure"
+        },
+        "y": {
+          "$ref": "#/definitions/SourceMeasure"
+        }
+      },
+      "required": [
+        "height",
+        "spaceId",
+        "width",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "SourceInteger": {
+      "anyOf": [
+        {
+          "$ref": "#/definitions/Integer0To9007199254740991"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "SourceMeasure": {
+      "maximum": 9007199254740991,
+      "minimum": -9007199254740991,
+      "type": "number"
+    },
+    "SourceNotice": {
+      "additionalProperties": false,
+      "properties": {
+        "completedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "reason": {
+          "$ref": "#/definitions/SourceNoticeReason"
+        },
+        "startedMs": {
+          "$ref": "#/definitions/Integer0To301000"
+        },
+        "target": {
+          "$ref": "#/definitions/CaptureAttribution"
+        }
+      },
+      "required": [
+        "completedMs",
+        "id",
+        "reason",
+        "startedMs",
+        "target"
+      ],
+      "type": "object"
+    },
+    "SourceNoticeList0To1024": {
+      "items": {
+        "$ref": "#/definitions/SourceNotice"
+      },
+      "maxItems": 1024,
+      "minItems": 0,
+      "type": "array"
+    },
+    "SourceNoticeReason": {
+      "enum": [
+        "privacy-withheld",
+        "visual-unavailable",
+        "accessibility-incomplete",
+        "input-unavailable"
+      ],
+      "type": "string"
+    },
+    "SourcePoint": {
+      "additionalProperties": false,
+      "properties": {
+        "spaceId": {
+          "$ref": "#/definitions/Id"
+        },
+        "x": {
+          "$ref": "#/definitions/SourceMeasure"
+        },
+        "y": {
+          "$ref": "#/definitions/SourceMeasure"
+        }
+      },
+      "required": [
+        "spaceId",
+        "x",
+        "y"
+      ],
+      "type": "object"
+    },
+    "SourceRange": {
+      "additionalProperties": false,
+      "properties": {
+        "fromSequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        },
+        "toSequence": {
+          "$ref": "#/definitions/Integer1To4096"
+        }
+      },
+      "required": [
+        "fromSequence",
+        "toSequence"
+      ],
+      "type": "object"
+    },
+    "SourceRangeList0To4096": {
+      "items": {
+        "$ref": "#/definitions/SourceRange"
+      },
+      "maxItems": 4096,
+      "minItems": 0,
+      "type": "array"
+    },
+    "Text0To4096": {
+      "maxLength": 4096,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Text0To512": {
+      "maxLength": 512,
+      "minLength": 0,
+      "type": "string"
+    },
+    "Text1To128": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To240": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To256": {
+      "maxLength": 256,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To4096": {
+      "maxLength": 4096,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To512": {
+      "maxLength": 512,
+      "minLength": 1,
+      "type": "string"
+    },
+    "Text1To64": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+    },
+    "UnknownReason": {
+      "enum": [
+        "unrecognized-input",
+        "enrichment-unavailable",
+        "scope-excluded",
+        "secure-excluded",
+        "privacy-excluded",
+        "input-lost"
+      ],
+      "type": "string"
+    },
+    "UtcTimestamp": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "type": "string"
+    }
+  },
+  "properties": {
+    "manifest": {
+      "$ref": "#/definitions/RecordingManifest"
+    },
+    "notices": {
+      "$ref": "#/definitions/SourceNoticeList0To1024"
+    },
+    "review": {
+      "$ref": "#/definitions/CaptureReview"
+    }
+  },
+  "required": [
+    "manifest",
+    "notices",
+    "review"
+  ],
+  "title": "CaptureAdmission",
+  "type": "object"
+}

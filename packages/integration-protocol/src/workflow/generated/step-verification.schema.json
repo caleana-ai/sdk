@@ -1,0 +1,69 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "IdList1To16": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 16,
+      "minItems": 1,
+      "type": "array"
+    },
+    "IdList1To256": {
+      "items": {
+        "$ref": "#/definitions/Id"
+      },
+      "maxItems": 256,
+      "minItems": 1,
+      "type": "array"
+    },
+    "VerificationBasis": {
+      "enum": [
+        "semantic-readback",
+        "visual-comparison",
+        "human-confirmation"
+      ],
+      "type": "string"
+    },
+    "VerificationOutcome": {
+      "enum": [
+        "verified",
+        "not-verified",
+        "needs-human"
+      ],
+      "type": "string"
+    }
+  },
+  "properties": {
+    "actionIds": {
+      "$ref": "#/definitions/IdList1To256"
+    },
+    "basis": {
+      "$ref": "#/definitions/VerificationBasis"
+    },
+    "observationIds": {
+      "$ref": "#/definitions/IdList1To16"
+    },
+    "outcome": {
+      "$ref": "#/definitions/VerificationOutcome"
+    },
+    "taskStepId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "actionIds",
+    "basis",
+    "observationIds",
+    "outcome",
+    "taskStepId"
+  ],
+  "title": "StepVerification",
+  "type": "object"
+}

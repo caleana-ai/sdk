@@ -1,0 +1,73 @@
+{
+  "name": "@caleana-ai/plugin-sdk",
+  "version": "0.4.0",
+  "description": "SDK for building interactive tools and output plugins for Caleana",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test/*.test.ts"
+  },
+  "keywords": [
+    "caleana",
+    "plugin",
+    "sdk",
+    "react",
+    "iframe"
+  ],
+  "author": "Caleana Engineering",
+  "license": "MIT",
+  "dependencies": {
+    "zod": "3.25.76",
+    "@caleana-ai/integration-protocol": "2.0.0"
+  },
+  "peerDependencies": {
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.15.18",
+    "@types/react": "^19.1.2",
+    "tsx": "^4.7.1",
+    "typescript": "5.9.3"
+  },
+  "files": [
+    "dist",
+    "!dist/**/*.map",
+    "LICENSE",
+    "!dist/**/*.test.*"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./protocol": {
+      "types": "./dist/protocol.d.ts",
+      "import": "./dist/protocol.js"
+    },
+    "./manifest": {
+      "types": "./dist/manifest.d.ts",
+      "import": "./dist/manifest.js"
+    }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/caleana-ai/sdk.git",
+    "directory": "packages/plugin-sdk"
+  },
+  "bugs": {
+    "url": "https://github.com/caleana-ai/sdk/issues"
+  },
+  "homepage": "https://github.com/caleana-ai/sdk/tree/main/packages/plugin-sdk#readme",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "private": false
+}

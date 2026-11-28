@@ -1,0 +1,1139 @@
+[
+  {
+    "name": "declared task action family and role",
+    "valid": true,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "action family outside task",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "undeclared task step",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000099",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000099",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "undeclared target role",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000099",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000099",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "observation role and action role disagree",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000099",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "stale structural observation lease",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 7000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "unreviewed observation pixels",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "needs-review",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  },
+  {
+    "name": "invalid definition cannot authorize membership",
+    "valid": false,
+    "definition": {
+      "schemaVersion": 3,
+      "executionKind": "desktop-task/v3",
+      "objective": "Write a reusable note in an unfamiliar desktop editor",
+      "targets": [
+        {
+          "id": "00000000-0000-0000-0000-000000000001",
+          "label": "Editor"
+        }
+      ],
+      "inputs": [
+        {
+          "type": "text",
+          "key": "note",
+          "label": "Note",
+          "maxLength": 4096,
+          "multiline": true
+        },
+        {
+          "type": "number",
+          "key": "amount",
+          "label": "Amount",
+          "min": -10.5,
+          "max": 50
+        },
+        {
+          "type": "boolean",
+          "key": "enabled",
+          "label": "Enabled"
+        },
+        {
+          "type": "choice",
+          "key": "category",
+          "label": "Category",
+          "options": [
+            "Personal",
+            "Work"
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "id": "00000000-0000-0000-0000-000000000002",
+          "label": "Write note",
+          "instruction": "Replace the current note with the supplied note input",
+          "targetRoleIds": [
+            "00000000-0000-0000-0000-000000000001",
+            "00000000-0000-0000-0000-000000000001"
+          ],
+          "inputKeys": [
+            "note"
+          ],
+          "allowedActions": [
+            "click",
+            "text",
+            "key",
+            "scroll",
+            "drag",
+            "focus",
+            "wait",
+            "copy",
+            "paste"
+          ],
+          "expectedResult": "The editor visibly contains the supplied note.",
+          "stoppingPoint": "finish"
+        }
+      ],
+      "provenance": {
+        "captureDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "steps": [
+          {
+            "origin": "demonstration",
+            "stepId": "00000000-0000-0000-0000-000000000002",
+            "eventRanges": [
+              {
+                "fromSequence": 1,
+                "toSequence": 6
+              }
+            ],
+            "frameDigests": [
+              "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+            ]
+          }
+        ]
+      }
+    },
+    "batch": {
+      "id": "00000000-0000-0000-0000-00000000000d",
+      "binding": {
+        "actorId": "00000000-0000-0000-0000-000000000001",
+        "workspaceId": "00000000-0000-0000-0000-000000000002",
+        "runId": "00000000-0000-0000-0000-000000000003",
+        "sessionId": "00000000-0000-0000-0000-000000000004",
+        "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+        "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+        "scopeId": "00000000-0000-0000-0000-000000000007"
+      },
+      "observation": {
+        "id": "00000000-0000-0000-0000-000000000008",
+        "binding": {
+          "actorId": "00000000-0000-0000-0000-000000000001",
+          "workspaceId": "00000000-0000-0000-0000-000000000002",
+          "runId": "00000000-0000-0000-0000-000000000003",
+          "sessionId": "00000000-0000-0000-0000-000000000004",
+          "workflowVersionId": "00000000-0000-0000-0000-000000000005",
+          "inputDigest": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+          "runtimeGeneration": "00000000-0000-0000-0000-000000000006",
+          "scopeId": "00000000-0000-0000-0000-000000000007"
+        },
+        "contextId": "00000000-0000-0000-0000-000000000009",
+        "surfaceId": "00000000-0000-0000-0000-00000000000a",
+        "targetRoleId": "00000000-0000-0000-0000-000000000001",
+        "geometry": {
+          "width": 1000,
+          "height": 800,
+          "scaleMilli": 2000
+        },
+        "imageDigest": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "capturedAtMs": 1000,
+        "expiresAtMs": 6000,
+        "privacy": "inspected",
+        "semanticComplete": false
+      },
+      "taskStepId": "00000000-0000-0000-0000-000000000002",
+      "actions": [
+        {
+          "id": "00000000-0000-0000-0000-00000000000b",
+          "taskStepId": "00000000-0000-0000-0000-000000000002",
+          "targetRoleId": "00000000-0000-0000-0000-000000000001",
+          "observationId": "00000000-0000-0000-0000-000000000008",
+          "operation": {
+            "kind": "text",
+            "value": "Example\nsecond line"
+          }
+        }
+      ],
+      "expectedResult": "The text is visible in the editor.",
+      "consequence": "Replace selected disposable text."
+    }
+  }
+]

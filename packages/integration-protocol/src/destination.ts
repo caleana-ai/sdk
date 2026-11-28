@@ -10,6 +10,7 @@ export const destinationDeclarationSchema = z.object({
   key: z.string().trim().min(1).max(100),
   label: z.string().trim().min(1).max(200),
   targetRequirement: z.enum(["none", "governed-subject"]).default("none"),
+  authorizationKind: z.enum(["configured-destination", "connected-account"]).default("configured-destination"),
   acceptedArtifacts: z.array(acceptedArtifactSchema).min(1).max(32),
 }).strict();
 export type AcceptedArtifact = z.infer<typeof acceptedArtifactSchema>;

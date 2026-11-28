@@ -9,6 +9,7 @@ export const EXTENSION_CONTRACT = {
     "subjectImport",
     "launch",
     "automation",
+    "accountConnections",
   ],
   automationOperations: [
     "documents.generate",

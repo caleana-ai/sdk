@@ -1,0 +1,27 @@
+[
+  {
+    "name": "loading observation",
+    "wire": "{\"kind\": \"observe-again\", \"explanation\": \"The view is still loading\"}",
+    "valid": true
+  },
+  {
+    "name": "no input authority",
+    "wire": "{\"kind\": \"observe-again\", \"explanation\": \"Loading\", \"operation\": {\"kind\": \"click\"}}",
+    "valid": false
+  },
+  {
+    "name": "no extra approval",
+    "wire": "{\"kind\": \"observe-again\", \"explanation\": \"Loading\", \"consequence\": \"ordinary\"}",
+    "valid": false
+  },
+  {
+    "name": "nonblank bounded explanation",
+    "wire": "{\"kind\": \"observe-again\", \"explanation\": \"\"}",
+    "valid": false
+  },
+  {
+    "name": "existing handoff",
+    "wire": "{\"kind\": \"handoff\", \"explanation\": \"Sign in yourself\"}",
+    "valid": true
+  }
+]

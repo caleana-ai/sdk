@@ -1,9 +1,14 @@
 # Caleana Integration Protocol
 
-Public schemas and codecs shared by Caleana SDKs. This package contains wire contracts and validators, including the template-parameter definitions used by the Web SDK's plugin manifest.
+Public wire contracts, validators and conformance vectors shared by the Caleana
+Integration SDK and Plugin SDK: manifests, bindings, lookups, documents, template
+parameters, transport envelopes and the `workflow/*` vocabulary.
 
 ```sh
 npm install @caleana-ai/integration-protocol
 ```
 
-The package is published to public npm and has no private Caleana package dependencies. See the repository README for Web SDK usage and release instructions.
+The package has no private dependencies. Rust integrations depend on the
+`caleana-workflow-protocol` crate in `rust/` through their installed package
+path. Source, release notes and issues live in
+[caleana-ai/sdk](https://github.com/caleana-ai/sdk).

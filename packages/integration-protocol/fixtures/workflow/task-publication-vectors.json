@@ -1,0 +1,112 @@
+[
+  {
+    "name": "immutable publication acknowledgement",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": true
+  },
+  {
+    "name": "opaque alternate ID rejected",
+    "wire": "{\"id\":\"opaque\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "uppercase UUID rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"AAAAAAAA-AAAA-4AAA-8AAA-AAAAAAAAAAAA\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "uppercase digest rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "short digest rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "nonhex digest rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "offset timestamp rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789+00:00\"}",
+    "valid": false
+  },
+  {
+    "name": "timestamp missing milliseconds rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06Z\"}",
+    "valid": false
+  },
+  {
+    "name": "invalid calendar timestamp rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-02-30T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "nullable timestamp rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":null}",
+    "valid": false
+  },
+  {
+    "name": "alternate publication identity rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\",\"publicationId\":\"11111111-1111-4111-8111-111111111111\"}",
+    "valid": false
+  },
+  {
+    "name": "source audit rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\",\"audit\":{}}",
+    "valid": false
+  },
+  {
+    "name": "execution permission rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\",\"approved\":true}",
+    "valid": false
+  },
+  {
+    "name": "missing id rejected",
+    "wire": "{\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing requestId rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing requestDigest rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing workspaceId rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing proposalId rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing workflowId rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing workflowVersionId rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"createdAt\":\"2026-10-24T04:05:06.789Z\"}",
+    "valid": false
+  },
+  {
+    "name": "missing createdAt rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\"}",
+    "valid": false
+  },
+  {
+    "name": "duplicate receipt identity rejected",
+    "wire": "{\"id\":\"11111111-1111-4111-8111-111111111111\",\"requestId\":\"22222222-2222-4222-8222-222222222222\",\"requestDigest\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"workspaceId\":\"33333333-3333-4333-8333-333333333333\",\"proposalId\":\"44444444-4444-4444-8444-444444444444\",\"workflowId\":\"55555555-5555-4555-8555-555555555555\",\"workflowVersionId\":\"66666666-6666-4666-8666-666666666666\",\"createdAt\":\"2026-10-24T04:05:06.789Z\",\"id\":\"11111111-1111-4111-8111-111111111111\"}",
+    "valid": false
+  }
+]

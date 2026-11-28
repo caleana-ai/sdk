@@ -1,0 +1,41 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "CaptureUploadState": {
+      "enum": [
+        "uploading",
+        "ready"
+      ],
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer1To1800000": {
+      "maximum": 1800000,
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "properties": {
+    "expiresInMs": {
+      "$ref": "#/definitions/Integer1To1800000"
+    },
+    "state": {
+      "$ref": "#/definitions/CaptureUploadState"
+    },
+    "uploadId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "expiresInMs",
+    "state",
+    "uploadId"
+  ],
+  "title": "CaptureAdmissionReceipt",
+  "type": "object"
+}

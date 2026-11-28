@@ -48,11 +48,11 @@ const configSchema = {
   },
   required: ["clinicianId"],
 };
-const zedmed = {
+const practiceSystem = {
   schemaVersion: 1,
-  key: "zedmed",
+  key: "practice-system",
   version: "0.4.0",
-  displayName: "Zedmed",
+  displayName: "Practice system",
   capabilities: {
     sources: { events: ["session-created", "data-update-requested"] },
     destinations: { declaredAtConnect: true },
@@ -117,7 +117,7 @@ const automation = {
 };
 
 test("different integration domains reuse exact existing destination and lookup declarations", () => {
-  const source = integrationManifestSchema.parse(zedmed);
+  const source = integrationManifestSchema.parse(practiceSystem);
   const registered = validateIntegrationRegistration(source, registration);
   assert.equal(
     registered.subjectImport?.sourceKey,
@@ -163,13 +163,13 @@ test("software identity is installation-independent and import source identity r
   const first = integrationConnectSchema.parse({
     integrationId: installation,
     expectedRevision: null,
-    manifest: zedmed,
+    manifest: practiceSystem,
     registration,
   });
   const second = integrationConnectSchema.parse({
     integrationId: other,
     expectedRevision: null,
-    manifest: zedmed,
+    manifest: practiceSystem,
     registration: {
       ...registration,
       subjectImport: { sourceKey: " Other site / ? " },
@@ -195,7 +195,7 @@ test("software identity is installation-independent and import source identity r
 test("connect and registration require an explicit nullable installation CAS revision", () => {
   const connect = {
     integrationId: installation,
-    manifest: zedmed,
+    manifest: practiceSystem,
     registration,
   };
   const register = { integrationId: installation, registration };
@@ -226,7 +226,7 @@ test("connect and registration require an explicit nullable installation CAS rev
 });
 
 test("registration cannot add capabilities or drift static declarations", () => {
-  const manifest = integrationManifestSchema.parse(zedmed);
+  const manifest = integrationManifestSchema.parse(practiceSystem);
   assert.throws(() =>
     validateIntegrationRegistration(manifest, {
       ...registration,
@@ -270,7 +270,7 @@ test("registration cannot add capabilities or drift static declarations", () => 
       integrationId: installation,
       expectedRevision: null,
       workspaceId: workspace,
-      manifest: zedmed,
+      manifest: practiceSystem,
       registration,
     }).success,
     false,
@@ -636,9 +636,9 @@ test("settings and description preserve revision roles and explicit unavailable 
     workspaceId: workspace,
     installationId: teamInstallation,
     installationRevision: "4",
-    name: "Zedmed site",
+    name: "Practice system site",
     enabled: false,
-    manifest: zedmed,
+    manifest: practiceSystem,
     registration,
     revision: "3",
     lastSeenAt: null,

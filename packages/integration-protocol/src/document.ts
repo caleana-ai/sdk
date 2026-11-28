@@ -19,6 +19,7 @@ export const documentGenerationBindingSchema = z.object({
 }).strict()
 export type DocumentGenerationBinding = z.infer<typeof documentGenerationBindingSchema>
 export const documentGenerationInputSchema = z.object({
+  creationRequestId: uuid.optional(),
   requestId: uuid, ownerResourceId: uuid, outputInstanceId: uuid,
   expectedCurrentRevisionId: uuid.nullable(), invocationContext: invocationContextSchema,
   expectedConfigurationToken: z.string().regex(/^[a-f0-9]{64}$/),

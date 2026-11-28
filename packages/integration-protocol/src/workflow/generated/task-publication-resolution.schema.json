@@ -1,0 +1,148 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "definitions": {
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "TaskPublicationReceipt": {
+      "additionalProperties": false,
+      "description": "Durable acknowledgement contains immutable server facts, never execution authority.",
+      "properties": {
+        "createdAt": {
+          "$ref": "#/definitions/UtcTimestamp"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "proposalId": {
+          "$ref": "#/definitions/Id"
+        },
+        "requestDigest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workflowId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workflowVersionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workspaceId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "createdAt",
+        "id",
+        "proposalId",
+        "requestDigest",
+        "requestId",
+        "workflowId",
+        "workflowVersionId",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "TaskPublicationRejection": {
+      "additionalProperties": false,
+      "description": "Durable proof that this exact request cannot subsequently publish.",
+      "properties": {
+        "actorId": {
+          "$ref": "#/definitions/Id"
+        },
+        "createdAt": {
+          "$ref": "#/definitions/UtcTimestamp"
+        },
+        "id": {
+          "$ref": "#/definitions/Id"
+        },
+        "proposalId": {
+          "$ref": "#/definitions/Id"
+        },
+        "reason": {
+          "$ref": "#/definitions/TaskPublicationRejectionReason"
+        },
+        "requestDigest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "requestId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workspaceId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "actorId",
+        "createdAt",
+        "id",
+        "proposalId",
+        "reason",
+        "requestDigest",
+        "requestId",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "TaskPublicationRejectionReason": {
+      "enum": [
+        "proposal-unavailable"
+      ],
+      "type": "string"
+    },
+    "UtcTimestamp": {
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+      "type": "string"
+    }
+  },
+  "oneOf": [
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "committed"
+          ],
+          "type": "string"
+        },
+        "receipt": {
+          "$ref": "#/definitions/TaskPublicationReceipt"
+        }
+      },
+      "required": [
+        "kind",
+        "receipt"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "enum": [
+            "rejected"
+          ],
+          "type": "string"
+        },
+        "rejection": {
+          "$ref": "#/definitions/TaskPublicationRejection"
+        }
+      },
+      "required": [
+        "kind",
+        "rejection"
+      ],
+      "type": "object"
+    }
+  ],
+  "title": "TaskPublicationResolution"
+}

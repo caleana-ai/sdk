@@ -1,0 +1,149 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer0To9007199254740991": {
+      "maximum": 9007199254740991,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "Integer1To16000": {
+      "maximum": 16000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "Integer1To16000000": {
+      "maximum": 16000000,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "ObservationPrivacy": {
+      "enum": [
+        "inspected",
+        "needs-review",
+        "excluded"
+      ],
+      "type": "string"
+    },
+    "RuntimeBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "actorId": {
+          "$ref": "#/definitions/Id"
+        },
+        "inputDigest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "runId": {
+          "$ref": "#/definitions/Id"
+        },
+        "runtimeGeneration": {
+          "$ref": "#/definitions/Id"
+        },
+        "scopeId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workflowVersionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workspaceId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "actorId",
+        "inputDigest",
+        "runId",
+        "runtimeGeneration",
+        "scopeId",
+        "sessionId",
+        "workflowVersionId",
+        "workspaceId"
+      ],
+      "type": "object"
+    },
+    "SurfaceGeometry": {
+      "additionalProperties": false,
+      "properties": {
+        "height": {
+          "$ref": "#/definitions/Integer1To16000000"
+        },
+        "scaleMilli": {
+          "$ref": "#/definitions/Integer1To16000"
+        },
+        "width": {
+          "$ref": "#/definitions/Integer1To16000000"
+        }
+      },
+      "required": [
+        "height",
+        "scaleMilli",
+        "width"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "Native retains pixel buffers and identity proofs outside this wire value.",
+  "properties": {
+    "binding": {
+      "$ref": "#/definitions/RuntimeBinding"
+    },
+    "capturedAtMs": {
+      "$ref": "#/definitions/Integer0To9007199254740991"
+    },
+    "contextId": {
+      "$ref": "#/definitions/Id"
+    },
+    "expiresAtMs": {
+      "$ref": "#/definitions/Integer0To9007199254740991"
+    },
+    "geometry": {
+      "$ref": "#/definitions/SurfaceGeometry"
+    },
+    "id": {
+      "$ref": "#/definitions/Id"
+    },
+    "imageDigest": {
+      "$ref": "#/definitions/Digest"
+    },
+    "privacy": {
+      "$ref": "#/definitions/ObservationPrivacy"
+    },
+    "semanticComplete": {
+      "type": "boolean"
+    },
+    "surfaceId": {
+      "$ref": "#/definitions/Id"
+    },
+    "targetRoleId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "binding",
+    "capturedAtMs",
+    "contextId",
+    "expiresAtMs",
+    "geometry",
+    "id",
+    "imageDigest",
+    "privacy",
+    "semanticComplete",
+    "surfaceId",
+    "targetRoleId"
+  ],
+  "title": "DesktopObservation",
+  "type": "object"
+}

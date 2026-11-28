@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "additionalProperties": false,
+  "definitions": {
+    "Digest": {
+      "pattern": "^[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "DispatchOutcome": {
+      "enum": [
+        "attempted",
+        "not-attempted",
+        "uncertain"
+      ],
+      "type": "string"
+    },
+    "EquivalenceBasis": {
+      "enum": [
+        "semantic-identity",
+        "visual-anchors",
+        "human-restaged"
+      ],
+      "type": "string"
+    },
+    "Id": {
+      "format": "uuid",
+      "pattern": "^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$",
+      "type": "string"
+    },
+    "Integer1To256": {
+      "maximum": 256,
+      "minimum": 1,
+      "type": "integer"
+    },
+    "RuntimeBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "actorId": {
+          "$ref": "#/definitions/Id"
+        },
+        "inputDigest": {
+          "$ref": "#/definitions/Digest"
+        },
+        "runId": {
+          "$ref": "#/definitions/Id"
+        },
+        "runtimeGeneration": {
+          "$ref": "#/definitions/Id"
+        },
+        "scopeId": {
+          "$ref": "#/definitions/Id"
+        },
+        "sessionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workflowVersionId": {
+          "$ref": "#/definitions/Id"
+        },
+        "workspaceId": {
+          "$ref": "#/definitions/Id"
+        }
+      },
+      "required": [
+        "actorId",
+        "inputDigest",
+        "runId",
+        "runtimeGeneration",
+        "scopeId",
+        "sessionId",
+        "workflowVersionId",
+        "workspaceId"
+      ],
+      "type": "object"
+    }
+  },
+  "description": "A receipt describes dispatch facts; it is not verification of the task outcome.",
+  "properties": {
+    "actionDigest": {
+      "$ref": "#/definitions/Digest"
+    },
+    "actionId": {
+      "$ref": "#/definitions/Id"
+    },
+    "binding": {
+      "$ref": "#/definitions/RuntimeBinding"
+    },
+    "dispatchObservationId": {
+      "$ref": "#/definitions/Id"
+    },
+    "equivalence": {
+      "$ref": "#/definitions/EquivalenceBasis"
+    },
+    "outcome": {
+      "$ref": "#/definitions/DispatchOutcome"
+    },
+    "sequence": {
+      "$ref": "#/definitions/Integer1To256"
+    },
+    "stagedObservationId": {
+      "$ref": "#/definitions/Id"
+    }
+  },
+  "required": [
+    "actionDigest",
+    "actionId",
+    "binding",
+    "dispatchObservationId",
+    "equivalence",
+    "outcome",
+    "sequence",
+    "stagedObservationId"
+  ],
+  "title": "DispatchReceipt",
+  "type": "object"
+}
