@@ -328,40 +328,22 @@ platform-specific desktop execution still requires its own OS verification.
 ## Push transport deployment
 
 Adapters need outbound HTTPS to Caleana and outbound TLS to the configured
-NATS servers. They expose no inbound endpoint. The authenticated API registers
-capabilities and issues 15-minute, binding-scoped broker credentials; private
-adapter NKeys never leave the adapter. Renewal overlaps subscriptions in one queue
-group before draining outstanding replies. Reconnect restores admission but never
+message broker. They expose no inbound endpoint. The authenticated API registers
+capabilities and issues 15-minute, binding-scoped broker credentials; the
+adapter's private keys never leave the adapter. Renewal overlaps subscriptions
+before draining outstanding replies, and a reconnect restores admission but never
 replays a request.
 
-The platform uses PostgreSQL/Graphile Worker for transactional enqueue and durable
-attempt fences, then Core NATS request/reply for routing. Scale the separate
-`integration-worker` process pool; do not embed it in adapters. Broker messages
-carry opaque identifiers only. Clinical payloads use authenticated HTTP and the
-existing encrypted persistence path. Lookup requests have 30-second deadlines;
-events have five-minute deadlines. A dispatched write is never automatically
-retried: explicit rejection is failed, timeout/disconnect is unknown. Completion
-recorded by the adapter remains authoritative if its broker response is lost.
+Broker messages carry opaque identifiers only; data is exchanged over
+authenticated HTTPS. Lookup requests have 30-second deadlines and events have
+five-minute deadlines. A dispatched write is never retried automatically: an
+explicit rejection is reported as failed, and a timeout or disconnect as unknown.
+A completion the adapter has recorded stays authoritative even if its broker
+response is lost.
 
-Local setup from the repository root:
-
-```sh
-pnpm install --frozen-lockfile
-pnpm --filter @caleana-ai/build-tools run setup:nats ../.integration-nats
-pnpm --filter @caleana-ai/build-tools run setup:nats ../.integration-nats-e2e
-```
-
-Compose mounts the ignored local TLS identity and signing key. External adapters
-set `INTEGRATION_NATS_CA_FILE` to the local CA for development; production uses a
-trusted certificate and reachable `INTEGRATION_NATS_PUBLIC_SERVERS`. Account
-signing keys are platform secrets and must never be copied to adapters. The local
-single-broker fixture does not establish HA or production fleet capacity.
-
-Session context reaches browsers through authenticated SSE invalidations backed
-by one PostgreSQL LISTEN connection per API process. Each notification rechecks
-access and triggers an authorized context read; reconnect fetches current state.
-Browser and adapter context polling have both been removed. Provider-owned
-scheduled directory imports are independent of this transport.
+To trust a broker certificate from a private certificate authority, for example
+in development, pass `caFile` when connecting or set `INTEGRATION_NATS_CA_FILE`
+to the CA file.
 
 ### Document destination artifacts
 

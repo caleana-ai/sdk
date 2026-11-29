@@ -1,6 +1,6 @@
 {
   "name": "@caleana-ai/plugin-sdk",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "SDK for building interactive tools and output plugins for Caleana",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -21,7 +21,7 @@
   "license": "MIT",
   "dependencies": {
     "zod": "3.25.76",
-    "@caleana-ai/integration-protocol": "2.0.1"
+    "@caleana-ai/integration-protocol": "2.0.2"
   },
   "peerDependencies": {
     "react": "^19.1.0",

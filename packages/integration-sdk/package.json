@@ -1,6 +1,6 @@
 {
   "name": "@caleana-ai/integration-sdk",
-  "version": "0.4.2",
+  "version": "0.4.3",
   "description": "Integration SDK for Caleana",
   "type": "module",
   "main": "./dist/index.js",
@@ -54,7 +54,7 @@
     "graphql": "16.11.0",
     "graphql-request": "^6.1.0",
     "zod": "3.25.76",
-    "@caleana-ai/integration-protocol": "2.0.1",
+    "@caleana-ai/integration-protocol": "2.0.2",
     "@opentelemetry/api": "1.9.0"
   },
   "devDependencies": {

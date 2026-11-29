@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { integrationTimestampSchema } from "./integration-timestamp.js";
 
-test("server timestamps retain Z, PostgreSQL microseconds and explicit ISO offsets", () => {
+test("server timestamps retain Z, microsecond precision and explicit ISO offsets", () => {
   for (const value of [
     "2026-11-04T16:41:26Z",
     "2026-11-04T16:41:26.820655+00:00",

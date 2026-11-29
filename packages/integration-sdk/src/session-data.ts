@@ -20,8 +20,8 @@ export const parseSessionValues = (
   values: unknown,
 ): Record<string, SessionValue> | null => sessionValuesSchema.parse(values ?? null)
 
-// PostGraphile exposes the timestamp columns as nullable although every row is
-// written with a default; a missing value is a broken read contract, not data.
+// The API types these timestamps as nullable although every record has one;
+// a missing value is a broken read contract, not data.
 const requireTimestamp = (
   value: string | null | undefined,
   { sessionId, field }: { sessionId: string; field: string },

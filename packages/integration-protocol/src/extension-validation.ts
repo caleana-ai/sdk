@@ -1,4 +1,4 @@
-/** Persisted extension strings round-trip through UTF-8 and PostgreSQL JSON. */
+/** Extension strings must round-trip through UTF-8 and JSON storage unchanged. */
 export const isWellFormedExtensionText = (value: string): boolean =>
   !value.includes("\0") &&
   new TextDecoder().decode(new TextEncoder().encode(value)) === value;

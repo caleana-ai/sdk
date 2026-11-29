@@ -548,7 +548,7 @@ test("heartbeat returns server time without granting authority and settings writ
   await f.binding.close();
 });
 
-test("heartbeat and authority preserve actual PostgreSQL offset timestamps and reject timezone-free facts", async () => {
+test("heartbeat and authority preserve server offset timestamps and reject timezone-free facts", async () => {
   const timestamp = "2026-11-04T16:41:26.820655+00:00";
   const f = fixture({
     heartbeat: async () => ({ ...descriptor(), lastSeenAt: timestamp }),

@@ -267,7 +267,7 @@ test("authority receipts correlate immutable identities while returning current 
     );
 });
 
-test("all server-observed installation and binding timestamps accept actual PostgreSQL offsets without normalization", () => {
+test("all server-observed installation and binding timestamps accept server UTC offsets without normalization", () => {
   const operation = {
     kind: "automation",
     operation: "documents.generate",

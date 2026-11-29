@@ -1,5 +1,11 @@
 # @caleana-ai/integration-protocol
 
+## 2.0.2
+
+### Patch Changes
+
+- Documentation and fixture clean-up: the integration SDK README describes only what an integration needs to deploy, and the protocol's conformance fixtures use example prompt and model names. No API changes.
+
 ## 2.0.1
 
 ### Patch Changes

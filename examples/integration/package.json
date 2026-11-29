@@ -8,8 +8,8 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@caleana-ai/integration-sdk": "0.4.2",
-    "@caleana-ai/integration-protocol": "2.0.1"
+    "@caleana-ai/integration-sdk": "0.4.3",
+    "@caleana-ai/integration-protocol": "2.0.2"
   },
   "devDependencies": {
     "@types/node": "22.15.18",
